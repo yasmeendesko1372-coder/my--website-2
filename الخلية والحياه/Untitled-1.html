@@ -1,0 +1,2209 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لغز العينة المجهريّة: قصة تفاعلية عن الخلية والحياة</title>
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #0284c7;
+      --accent: #f59e0b;
+      --gold: #eab308;
+      --bg: #f0fdf4;
+      --card: rgba(255, 255, 255, 0.97);
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      margin: 0;
+      background:
+        linear-gradient(135deg, rgba(236, 253, 245, 0.88), rgba(224, 242, 254, 0.88)),
+        url("media/bg-science.jpg") center / cover fixed no-repeat;
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    header {
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      color: #fff;
+      padding: 18px 24px;
+      text-align: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      margin: 0 0 6px;
+      font-size: 1.65rem;
+    }
+
+    header p {
+      margin: 0;
+      opacity: 0.94;
+      font-size: 0.96rem;
+    }
+
+    .journey-progress-wrap {
+      background: #e2e8f0;
+      height: 7px;
+      width: 100%;
+    }
+
+    .journey-progress-bar {
+      height: 100%;
+      width: 12.5%;
+      background: linear-gradient(90deg, #14b8a6, var(--secondary));
+      transition: width 0.35s ease;
+    }
+
+    .nav-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 16px;
+      background: rgba(255, 255, 255, 0.98);
+      border-bottom: 1px solid #e2e8f0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .nav-btn {
+      border: 2px solid #cbd5e1;
+      background: #f8fafc;
+      color: var(--text);
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    .nav-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .hud-pill {
+      font-size: 0.84rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .hud-pill.clues {
+      background: #fffbeb;
+      border-color: #fde68a;
+      color: #92400e;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto;
+      padding: 0 16px 40px;
+    }
+
+    .scene {
+      display: none;
+      background: var(--card);
+      border-radius: 18px;
+      padding: 24px;
+      box-shadow: 0 10px 25px rgba(15, 118, 110, 0.08);
+      animation: fadeIn 0.35s ease;
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .scene-badge {
+      display: inline-block;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    h2 {
+      margin: 4px 0 10px;
+      color: var(--primary-dark);
+      font-size: 1.5rem;
+    }
+
+    .section-subtitle {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 0.98rem;
+      line-height: 1.6;
+    }
+
+    .split-feature {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+      align-items: center;
+      margin-top: 12px;
+    }
+
+    .feature-text-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .callout-box {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-right: 5px solid var(--primary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-weight: 700;
+      color: var(--primary-dark);
+      line-height: 1.65;
+      font-size: 1.02rem;
+    }
+
+    .callout-box.outcomes-box {
+      background: #f0f9ff;
+      border-color: #bae6fd;
+      border-right-color: var(--secondary);
+      color: #0369a1;
+    }
+
+    .feature-list {
+      margin: 0;
+      padding-right: 20px;
+      line-height: 1.8;
+      font-size: 0.96rem;
+    }
+
+    .feature-list li {
+      margin-bottom: 6px;
+    }
+
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    .pill-tag {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .feature-visual-col {
+      text-align: center;
+    }
+
+    .feature-visual-frame {
+      background: #0b2530;
+      border-radius: 16px;
+      padding: 10px;
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+    }
+
+    .feature-visual-frame img {
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      display: block;
+      cursor: zoom-in;
+    }
+
+    .visual-caption {
+      margin-top: 8px;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: left;
+    }
+
+    @media (max-width: 780px) {
+      .split-feature {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* بطاقة الحوار والموقف اليومي */
+    .dialogue-card {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-right: 4px solid var(--secondary);
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .life-situation-tag {
+      display: inline-block;
+      background: #e0f2fe;
+      color: #0369a1;
+      font-size: 0.8rem;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 8px;
+    }
+
+    .dialogue-line {
+      margin: 6px 0;
+      line-height: 1.75;
+      font-size: 0.96rem;
+    }
+
+    .speaker-saif {
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .speaker-salma {
+      color: #b45309;
+      font-weight: 700;
+    }
+
+    .speaker-farida {
+      color: #0369a1;
+      font-weight: 700;
+    }
+
+    .audio-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 18px;
+    }
+
+    .audio-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .audio-card-title {
+      font-weight: 700;
+      color: var(--primary-dark);
+      font-size: 0.98rem;
+    }
+
+    .audio-card-tag {
+      font-size: 0.8rem;
+      font-weight: 700;
+      background: #ccfbf1;
+      color: var(--primary-dark);
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    audio {
+      width: 100%;
+      height: 40px;
+      display: block;
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 14px;
+      margin: 16px 0 20px;
+    }
+
+    .note-card {
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 12px;
+      padding: 14px;
+      line-height: 1.65;
+    }
+
+    .note-card h4 {
+      margin: 0 0 6px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .note-card p {
+      margin: 0;
+      font-size: 0.94rem;
+      color: var(--text);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 16px;
+      margin: 16px 0;
+    }
+
+    .media-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 12px;
+      text-align: center;
+    }
+
+    .media-card h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+    }
+
+    .media-desc {
+      margin: 10px 0 0;
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    video {
+      width: 100%;
+      border-radius: 10px;
+      background: #000;
+      display: block;
+    }
+
+    .organelle-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .org-btn {
+      flex: 1;
+      min-width: 150px;
+      padding: 12px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .org-btn.active {
+      background: #0284c7;
+      color: #fff;
+      border-color: #0284c7;
+    }
+
+    .org-panel {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-radius: 14px;
+      padding: 16px;
+    }
+
+    .org-panel h3 {
+      margin: 0 0 8px;
+      color: #0369a1;
+    }
+
+    .org-panel p {
+      margin: 0 0 12px;
+      line-height: 1.7;
+    }
+
+    .org-extra {
+      background: #ffffff;
+      border-right: 3px solid var(--accent);
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      font-size: 0.93rem;
+      line-height: 1.65;
+    }
+
+    .applied-layer-box {
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-top: 14px;
+    }
+
+    .applied-toggle-btn {
+      background: #ffffff;
+      border: 1px solid #16a34a;
+      color: #166534;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.86rem;
+      cursor: pointer;
+    }
+
+    .applied-note {
+      display: none;
+      margin-top: 10px;
+      font-size: 0.9rem;
+      color: #14532d;
+      line-height: 1.65;
+    }
+
+    .applied-note.open {
+      display: block;
+    }
+
+    .decision-box {
+      background: #fffbeb;
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px;
+      margin-top: 20px;
+    }
+
+    .decision-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .decision-tag {
+      background: #fef3c7;
+      color: #92400e;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+    }
+
+    .decision-question {
+      margin: 0 0 12px;
+      font-weight: 700;
+      color: #1e293b;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .decision-choices {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .decision-btn {
+      text-align: right;
+      background: #ffffff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 10px;
+      padding: 11px 14px;
+      font-size: 0.94rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .decision-btn:hover {
+      border-color: var(--primary);
+      background: #f0fdf4;
+    }
+
+    .decision-btn.selected-correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .decision-btn.selected-wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .decision-outcome {
+      margin-top: 12px;
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      line-height: 1.65;
+      display: none;
+    }
+
+    .decision-outcome.show-success {
+      display: block;
+      background: #dcfce7;
+      color: #14532d;
+      border: 1px solid #86efac;
+    }
+
+    .decision-outcome.show-retry {
+      display: block;
+      background: #fef2f2;
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .image-showcase {
+      margin: 18px 0;
+      text-align: center;
+      background: #f8fafc;
+      padding: 14px;
+      border-radius: 14px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .image-showcase img {
+      max-width: 100%;
+      height: auto;
+      border-radius: 10px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.08);
+      cursor: zoom-in;
+      transition: transform 0.2s ease;
+    }
+
+    .image-showcase img:hover {
+      transform: scale(1.01);
+    }
+
+    .image-caption {
+      margin-top: 10px;
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .student-name-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+    }
+
+    .student-name-box label {
+      font-weight: 700;
+      color: var(--primary-dark);
+    }
+
+    .student-name-box input {
+      flex: 1;
+      min-width: 220px;
+      padding: 9px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-size: 0.95rem;
+    }
+
+    .quiz-summary-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      background: #f0fdfa;
+      border: 1px solid #99f6e4;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-weight: 700;
+    }
+
+    .quiz-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-item p {
+      margin: 0 0 10px;
+      font-weight: 700;
+    }
+
+    .quiz-options {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .quiz-options button {
+      text-align: right;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: 0.2s;
+    }
+
+    .quiz-options button:hover:not(:disabled) {
+      background: #f1f5f9;
+    }
+
+    .quiz-options button.correct {
+      background: #dcfce7;
+      border-color: var(--success);
+      color: #14532d;
+      font-weight: 700;
+    }
+
+    .quiz-options button.wrong {
+      background: #fee2e2;
+      border-color: var(--danger);
+      color: #7f1d1d;
+    }
+
+    .feedback {
+      margin-top: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .rationale {
+      margin-top: 6px;
+      font-size: 0.88rem;
+      color: #334155;
+      background: #ffffff;
+      border-right: 3px solid var(--secondary);
+      padding: 8px 12px;
+      border-radius: 8px;
+      display: none;
+      line-height: 1.6;
+    }
+
+    .post-quiz-star-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 16px 20px;
+      margin-top: 18px;
+      box-shadow: 0 8px 20px rgba(245, 158, 11, 0.16);
+    }
+
+    .post-quiz-star-banner.visible {
+      display: flex;
+    }
+
+    .star-badge-group {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .golden-star-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fef08a, #f59e0b 70%, #b45309);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.9rem;
+      box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+      flex-shrink: 0;
+    }
+
+    .golden-star-icon.locked {
+      background: #e2e8f0;
+      box-shadow: none;
+      filter: grayscale(1);
+      opacity: 0.7;
+    }
+
+    .report-header-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .report-meta {
+      font-size: 0.85rem;
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .report-result-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 18px;
+    }
+
+    .result-top-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .status-chip {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .status-chip.incomplete {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .status-chip.complete {
+      background: #dcfce7;
+      color: #166534;
+    }
+
+    .report-star-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+    }
+
+    .ending-narrative-box {
+      background: #f0f9ff;
+      border: 1px solid #bae6fd;
+      border-right: 4px solid var(--secondary);
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      line-height: 1.75;
+      color: #0f172a;
+      font-size: 0.95rem;
+    }
+
+    .clues-notebook {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .clues-notebook h4 {
+      margin: 0 0 10px;
+      color: #92400e;
+      font-size: 1rem;
+    }
+
+    .clues-list {
+      margin: 0;
+      padding-right: 20px;
+      line-height: 1.8;
+      font-size: 0.93rem;
+      color: #78350f;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin: 10px 0 14px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.35s ease;
+    }
+
+    .requirement-banner {
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+    }
+
+    .stations-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .station-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .station-title {
+      font-weight: 700;
+      font-size: 0.96rem;
+      color: var(--text);
+    }
+
+    .station-state {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    .station-state.done {
+      color: var(--success);
+    }
+
+    .peer-reflection-box {
+      background: #f8fafc;
+      border: 1px solid #cbd5e1;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+
+    .peer-reflection-box h4 {
+      margin: 0 0 8px;
+      color: var(--primary-dark);
+      font-size: 1rem;
+    }
+
+    .peer-reflection-box textarea {
+      width: 100%;
+      min-height: 76px;
+      padding: 10px 12px;
+      border: 1px solid #94a3b8;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      line-height: 1.6;
+      resize: vertical;
+      margin-top: 8px;
+    }
+
+    .ai-disclosure-box {
+      background: #f8fafc;
+      border: 1px dashed #94a3b8;
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #475569;
+      line-height: 1.65;
+      margin-bottom: 16px;
+    }
+
+    .report-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    .outline-btn {
+      background: #ffffff;
+      color: var(--primary-dark);
+      border: 1px solid #99f6e4;
+      padding: 10px 18px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.92rem;
+    }
+
+    .outline-btn:hover {
+      background: #f0fdfa;
+    }
+
+    .scene-footer {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid #e2e8f0;
+    }
+
+    .action-btn {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.95rem;
+    }
+
+    .action-btn.secondary {
+      background: #64748b;
+    }
+
+    .action-btn:hover {
+      opacity: 0.92;
+    }
+
+    .lightbox-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.86);
+      z-index: 999;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox-modal.open {
+      display: flex;
+    }
+
+    .lightbox-content {
+      position: relative;
+      max-width: 92vw;
+      max-height: 90vh;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px;
+      text-align: center;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.35);
+    }
+
+    .lightbox-content img {
+      max-width: 100%;
+      max-height: 76vh;
+      border-radius: 10px;
+      display: block;
+      margin: 0 auto;
+    }
+
+    .lightbox-close {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      background: var(--danger);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .lightbox-caption {
+      margin-top: 10px;
+      font-weight: 700;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>🕵️‍♂️ لغز العينة المجهريّة: قصة تفاعلية عن الخلية والحياة</h1>
+    <p>مادة العلوم - الصف الأول الإعدادي • حكاية، حوارات، ومواقف من الحياة اليومية</p>
+  </header>
+
+  <div class="journey-progress-wrap">
+    <div class="journey-progress-bar" id="journeyProgressBar"></div>
+  </div>
+
+  <nav class="nav-bar" id="navBar">
+    <button class="nav-btn active" onclick="goToScene(0)">الأهداف</button>
+    <button class="nav-btn" onclick="goToScene(1)">نواتج التعلم</button>
+    <button class="nav-btn" onclick="goToScene(2)">1. لغز العينة</button>
+    <button class="nav-btn" onclick="goToScene(3)">2. الغلاف والنواة</button>
+    <button class="nav-btn" onclick="goToScene(4)">3. النباتية والحيوانية</button>
+    <button class="nav-btn" onclick="goToScene(5)">4. الخريطة والتصنيف</button>
+    <button class="nav-btn" onclick="goToScene(6)">5. تحدي المحقق</button>
+    <button class="nav-btn" onclick="goToScene(7)">تقرير المهمة</button>
+    <span class="hud-pill clues" id="cluesHud">🔎 الأدلة: 0 / 5</span>
+    <span class="hud-pill" id="stepIndicator">الخطوة 1 من 8 • 13%</span>
+  </nav>
+
+  <main class="container">
+
+    <!-- 0: الأهداف -->
+    <section class="scene active" id="scene-0">
+      <span class="scene-badge">ملف القضية • الأهداف</span>
+      <h2>أهداف الرحلة الاستقصائية</h2>
+      <p class="section-subtitle">
+        السؤال الكبير: كيف تكشف عينة مجهرية واحدة سر الكائن الحي، وتفرّق بين خلية نباتية وأخرى حيوانية، وبين وحيد الخلية وعديد الخلايا؟
+      </p>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">موقف يومي في المطبخ والحديقة</span>
+        <p class="dialogue-line"><span class="speaker-salma">سلمى:</span> «يا سيف، لماذا يتخمر العجين بقطعة خميرة صغيرة، بينما تذبل نبتة البلكونة إذا نسينا سقيها؟»</p>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «الإجابة تبدأ من أصغر وحدة حية: الخلية! تعالَ نبدأ التحقيق مع د. فريدة لنفهم السر.»</p>
+      </div>
+
+      <div class="split-feature">
+        <div class="feature-text-col">
+          <div class="callout-box">
+            أنت مساعد المحقق «سيف»؛ ستمر بمواقف حياتية وحوارات لتصل إلى المعرفة العلمية وتحل اللغز.
+          </div>
+
+          <ul class="feature-list">
+            <li>تحديد وظيفة كل من الغشاء البلازمي والنواة والسيتوبلازم في حياة الخلية.</li>
+            <li>التمييز بين الخلية النباتية والخلية الحيوانية عبر الجدار الخلوي والبلاستيدات الخضراء والفجوة العصارية.</li>
+            <li>تصنيف الكائنات الحية إلى وحيدة وعديدة الخلايا، وبدائية وحقيقية النوى، مع تعليل علمي.</li>
+          </ul>
+
+          <div class="tag-row">
+            <span class="pill-tag">حوارات ومواقف</span>
+            <span class="pill-tag">مكونات الخلية</span>
+            <span class="pill-tag">تصنيف الكائنات</span>
+          </div>
+        </div>
+
+        <div class="feature-visual-col">
+          <div class="feature-visual-frame">
+            <img src="media/goals-visual.png" alt="مراحل استكشاف الخلية والميكروسكوب والتصنيف الحيوي" onclick="openLightbox(this.src, this.alt)" />
+          </div>
+          <div class="visual-caption">رسم توضيحي مولّد بالذكاء الاصطناعي • اضغط للتكبير.</div>
+        </div>
+      </div>
+
+      <div class="scene-footer">
+        <span></span>
+        <button class="action-btn" onclick="goToScene(1)">التالي: نواتج التعلم ⬅</button>
+      </div>
+    </section>
+
+    <!-- 1: نواتج التعلم -->
+    <section class="scene" id="scene-1">
+      <span class="scene-badge">ملف القضية • نواتج التعلم</span>
+      <h2>ماذا ستنجز بصفتك مساعد المحقق؟</h2>
+      <p class="section-subtitle">كل قرار تتخذه في موقف جديد يفتح دليلاً علمياً يقربك من حل اللغز.</p>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">حوار داخل معمل المدرسة</span>
+        <p class="dialogue-line"><span class="speaker-farida">د. فريدة:</span> «يا سيف ويا مساعد المحقق، أمامنا 5 قرارات مبنية على مواقف واقعية؛ لن نغلق الملف إلا بفهم حقيقي لا حفظ سريع.»</p>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «جاهزون يا دكتورة! سنجمع الأدلة الخمسة ثم ندخل التحدي النهائي.»</p>
+      </div>
+
+      <div class="split-feature">
+        <div class="feature-text-col">
+          <div class="callout-box outcomes-box">
+            5 قرارات في مواقف يومية وعلمية تفتح 5 أدلة، يليها اختبار من 10 أسئلة ونجمة التميز وتقرير المهمة.
+          </div>
+
+          <ul class="feature-list">
+            <li>الربط بين عدد الخلايا وطبيعة الكائن الحي (وحيد الخلية أم عديد الخلايا).</li>
+            <li>تفسير دور الغشاء البلازمي والنواة والسيتوبلازم في موقف عملي داخل الخلية.</li>
+            <li>استخدام الفروق التركيبية والخريطة الذهنية للوصول إلى تصنيف علمي سليم.</li>
+          </ul>
+
+          <div class="tag-row">
+            <span class="pill-tag">قرارات بأثر</span>
+            <span class="pill-tag">مقارنة علمية</span>
+            <span class="pill-tag">نجمة التميز</span>
+          </div>
+        </div>
+
+        <div class="feature-visual-col">
+          <div class="feature-visual-frame">
+            <img src="media/outcomes-visual.png" alt="لوحة متابعة نواتج التعلم في الخلية والنبات" onclick="openLightbox(this.src, this.alt)" />
+          </div>
+          <div class="visual-caption">رسم توضيحي مولّد بالذكاء الاصطناعي • اضغط للتكبير.</div>
+        </div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(0)">➡ السابق: الأهداف</button>
+        <button class="action-btn" onclick="goToScene(2)">ابدأ التحقيق: المشهد 1 ⬅</button>
+      </div>
+    </section>
+
+    <!-- المشهد 1 -->
+    <section class="scene" id="scene-2">
+      <span class="scene-badge">المشهد 1 • بداية التحقيق</span>
+      <h2>لغز العينة الغامضة في المعمل</h2>
+
+      <div class="audio-card">
+        <div class="audio-card-header">
+          <span class="audio-card-title">🎧 صوت سيف: افتتاحية التحقيق والتنشيط الذهني</span>
+          <span class="audio-card-tag">المقطع الصوتي 1</span>
+        </div>
+        <audio controls preload="metadata">
+          <source src="media/audio1.mp3" type="audio/mpeg" />
+          متصفحك لا يدعم تشغيل الملف الصوتي.
+        </audio>
+      </div>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">موقف يومي: فحص العجين وورقة نبات تحت المجهر</span>
+        <p class="dialogue-line"><span class="speaker-salma">سلمى:</span> «أرى في قطرة العجين كائنات صغيرة جداً كل واحد منها خلية واحدة، بينما في ورقة النعناع أرى صفوفاً متراصة من الخلايا!»</p>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «ملاحظة ذكية يا سلمى! هنا يظهر الفرق بين كائن وحيد الخلية وآخر عديد الخلايا؛ لنشاهد المقطعين ثم نتخذ القرار الأول.»</p>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h4>📌 الخلية</h4>
+          <p>وحدة البناء والوظيفة الأساسية في أجسام الكائنات الحية.</p>
+        </div>
+        <div class="note-card">
+          <h4>🔬 وحيدة الخلية</h4>
+          <p>خلية واحدة تقوم بكل وظائف الحياة، مثل: البكتيريا والخميرة والأميبا.</p>
+        </div>
+        <div class="note-card">
+          <h4>🌿 عديدة الخلايا</h4>
+          <p>خلايا كثيرة تتخصص وتتكامل، مثل: النباتات والحيوانات والإنسان.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="media-card">
+          <h3>الجزء 1: استكشاف عالم لا تراه العين</h3>
+          <video controls preload="metadata">
+            <source src="media/part1.mp4" type="video/mp4" />
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <p class="media-desc">دور المجهر في كشف الوحدات المجهرية الدقيقة.</p>
+        </div>
+        <div class="media-card">
+          <h3>الجزء 2: تعريف الخلية وأنواع الكائنات</h3>
+          <video controls preload="metadata">
+            <source src="media/part2.mp4" type="video/mp4" />
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <p class="media-desc">المقارنة بين وحيدة الخلية وعديدة الخلايا.</p>
+        </div>
+      </div>
+
+      <div class="decision-box">
+        <div class="decision-header">
+          <strong>🎯 نقطة القرار 1: موقف ورقة النعناع والعجين</strong>
+          <span class="decision-tag">يفتح الدليل 1 من 5</span>
+        </div>
+        <p class="decision-question">
+          عند فحص عينة مأخوذة من نسيج ورقة نباتية متماسكة، أي استنتاج تختار لتسجيل الدليل الأول؟
+        </p>
+        <div class="decision-choices">
+          <button class="decision-btn" id="d1-c0" onclick="makeDecision(1, 0, false)">
+            أ) أعتبرها كائناً وحيد الخلية لأن كل خلية يمكن رؤيتها تحت المجهر.
+          </button>
+          <button class="decision-btn" id="d1-c1" onclick="makeDecision(1, 1, true)">
+            ب) أرجّح أنها من كائن عديد الخلايا لأن خلاياها تتجمع وتتخصص لأداء وظائف حيوية.
+          </button>
+          <button class="decision-btn" id="d1-c2" onclick="makeDecision(1, 2, false)">
+            ج) أقرر أنها ليست خلية لأنها تتكوّن من أجزاء صغيرة جداً.
+          </button>
+        </div>
+        <div class="decision-outcome" id="d1-outcome"></div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(1)">➡ السابق: نواتج التعلم</button>
+        <button class="action-btn" onclick="goToScene(3)">التالي: الغلاف والنواة ⬅</button>
+      </div>
+    </section>
+
+    <!-- المشهد 2 -->
+    <section class="scene" id="scene-3">
+      <span class="scene-badge">المشهد 2 • الفحص الداخلي</span>
+      <h2>الغشاء البلازمي والنواة والسيتوبلازم</h2>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">موقف يومي: ماذا يحدث إذا سقينا نبتة بماء شديد الملوحة؟</span>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «يا د. فريدة، جارنا سقى نبتته بماء مالح فذبلت أوراقها بسرعة! ما الذي تأثر داخل الخلية؟»</p>
+        <p class="dialogue-line"><span class="speaker-farida">د. فريدة:</span> «توازن مرور الماء والمواد عبر الغشاء البلازمي اضطرب، وتأثرت الأنشطة التي تقودها النواة داخل وسط السيتوبلازم. استعرض التبويبات ثم قرر!»</p>
+      </div>
+
+      <div class="organelle-tabs">
+        <button class="org-btn active" onclick="showOrganelle('membrane', this)">🛡️ الغشاء البلازمي</button>
+        <button class="org-btn" onclick="showOrganelle('nucleus', this)">🧠 النواة</button>
+        <button class="org-btn" onclick="showOrganelle('cytoplasm', this)">💧 السيتوبلازم</button>
+      </div>
+
+      <div class="org-panel" id="organellePanel">
+        <h3 id="orgTitle">الغشاء البلازمي (حارس البوابة)</h3>
+        <p id="orgDesc">غشاء رقيق يحيط بالخلية من الخارج وينظم دخول المواد الغذائية والماء إلى الخلية وخروج الفضلات منها.</p>
+        <div class="org-extra" id="orgExtra">
+          <strong>دليل الملاحظة:</strong> يحفظ اتزان البيئة الداخلية للخلية ويتحكم في مرور المواد.
+        </div>
+        <video id="orgVideo" controls preload="metadata">
+          <source id="orgVideoSrc" src="media/part3.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+
+        <div class="applied-layer-box">
+          <button class="applied-toggle-btn" type="button" onclick="toggleAppliedNote()">
+            🌱 ربط عملي: تشبيه من الحياة اليومية
+          </button>
+          <div class="applied-note" id="appliedNote">
+            تخيل مدرسة لها بوابة منظّمة تدخل منها الحافلات وتخرج بانتظام (الغشاء البلازمي)، وإدارة تنسّق الجداول والأنشطة (النواة)، وفناء يجمع الجميع ويتيح الحركة (السيتوبلازم).
+          </div>
+        </div>
+      </div>
+
+      <div class="decision-box">
+        <div class="decision-header">
+          <strong>🎯 نقطة القرار 2: تحليل موقف الماء المالح وتنظيم الخلية</strong>
+          <span class="decision-tag">يفتح الدليل 2 من 5</span>
+        </div>
+        <p class="decision-question">
+          في ضوء موقف النبتة ووظائف مكونات الخلية، أي ثنائي يصف دور الغشاء البلازمي والنواة بدقة؟
+        </p>
+        <div class="decision-choices">
+          <button class="decision-btn" id="d2-c0" onclick="makeDecision(2, 0, false)">
+            أ) السيتوبلازم يقود الأنشطة، والنواة تنظم مرور المواد فقط.
+          </button>
+          <button class="decision-btn" id="d2-c1" onclick="makeDecision(2, 1, true)">
+            ب) الغشاء البلازمي ينظم دخول وخروج المواد، والنواة تقود الأنشطة وتحمل المادة الوراثية.
+          </button>
+          <button class="decision-btn" id="d2-c2" onclick="makeDecision(2, 2, false)">
+            ج) النواة تحيط بالخلية من الخارج وتمنع دخول الماء.
+          </button>
+        </div>
+        <div class="decision-outcome" id="d2-outcome"></div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(2)">➡ السابق: المشهد 1</button>
+        <button class="action-btn" onclick="goToScene(4)">التالي: النباتية والحيوانية ⬅</button>
+      </div>
+    </section>
+
+    <!-- المشهد 3 -->
+    <section class="scene" id="scene-4">
+      <span class="scene-badge">المشهد 3 • كشف الهوية</span>
+      <h2>هل العينة خلية نباتية أم حيوانية؟</h2>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">موقف يومي: مقارنة عينة نبتة الظل بعينة من بطانة الفم</span>
+        <p class="dialogue-line"><span class="speaker-salma">سلمى:</span> «عينة نبتة الظل خضراء ولها شكل ثابت، بينما عينة الخلية الحيوانية لا تحتوي على بلاستيدات خضراء أو جدار خلوي.»</p>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «رائع يا سلمى! لنشاهد مقطعي المقارنة ونراجع الصورة، ثم نحدد الدليلين الثالث والرابع.»</p>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h4>🧱 الجدار الخلوي</h4>
+          <p>يحيط بالغشاء البلازمي في الخلية النباتية ويعطيها دعامة وشكلاً محدداً.</p>
+        </div>
+        <div class="note-card">
+          <h4>🍃 البلاستيدات الخضراء</h4>
+          <p>توجد في الخلية النباتية وتقوم بعملية البناء الضوئي وتكوين غذاء النبات.</p>
+        </div>
+        <div class="note-card">
+          <h4>💧 الفجوة العصارية</h4>
+          <p>كبيرة ومركزية في النباتية، وصغيرة ومتعددة في الحيوانية.</p>
+        </div>
+      </div>
+
+      <div class="video-grid">
+        <div class="media-card">
+          <h3>الجزء 6: أسرار الخلية النباتية</h3>
+          <video controls preload="metadata">
+            <source src="media/part6.mp4" type="video/mp4" />
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <p class="media-desc">الجدار الخلوي والبلاستيدات الخضراء والفجوة العصارية الكبيرة.</p>
+        </div>
+        <div class="media-card">
+          <h3>الجزء 7: تركيب الخلية الحيوانية</h3>
+          <video controls preload="metadata">
+            <source src="media/part7.mp4" type="video/mp4" />
+            متصفحك لا يدعم تشغيل الفيديو.
+          </video>
+          <p class="media-desc">خصائص الخلية الحيوانية والفروق الأساسية بينها وبين النباتية.</p>
+        </div>
+      </div>
+
+      <div class="image-showcase">
+        <h3>📊 بطاقة المقارنة وتصنيف الخلايا</h3>
+        <img src="media/cell-classification.png" alt="تصنيف الخلايا والفروق التركيبية بين الخلية النباتية والحيوانية" onclick="openLightbox(this.src, this.alt)" />
+        <p class="image-caption">قارن بين الخلية النباتية والحيوانية • اضغط على الصورة لتكبيرها.</p>
+      </div>
+
+      <div class="decision-box">
+        <div class="decision-header">
+          <strong>🎯 نقطة القرار 3: إثبات هوية الخلية النباتية</strong>
+          <span class="decision-tag">يفتح الدليل 3 من 5</span>
+        </div>
+        <p class="decision-question">
+          أي تركيبين يثبتان أن العينة خلية نباتية قادرة على البناء الضوئي وتتمتع بدعامة إضافية؟
+        </p>
+        <div class="decision-choices">
+          <button class="decision-btn" id="d3-c0" onclick="makeDecision(3, 0, false)">
+            أ) السيتوبلازم والنواة فقط.
+          </button>
+          <button class="decision-btn" id="d3-c1" onclick="makeDecision(3, 1, true)">
+            ب) الجدار الخلوي والبلاستيدات الخضراء.
+          </button>
+          <button class="decision-btn" id="d3-c2" onclick="makeDecision(3, 2, false)">
+            ج) الغشاء البلازمي وحده دون أي تركيب إضافي.
+          </button>
+        </div>
+        <div class="decision-outcome" id="d3-outcome"></div>
+      </div>
+
+      <div class="decision-box">
+        <div class="decision-header">
+          <strong>🎯 نقطة القرار 4: مقارنة الفجوة العصارية</strong>
+          <span class="decision-tag">يفتح الدليل 4 من 5</span>
+        </div>
+        <p class="decision-question">
+          بماذا تختلف الفجوة العصارية في الخلية النباتية عن نظيرتها في الخلية الحيوانية؟
+        </p>
+        <div class="decision-choices">
+          <button class="decision-btn" id="d4-c0" onclick="makeDecision(4, 0, false)">
+            أ) تكون غائبة تماماً في الخلية النباتية.
+          </button>
+          <button class="decision-btn" id="d4-c1" onclick="makeDecision(4, 1, false)">
+            ب) تكون أصغر حجماً في الخلية النباتية مقارنة بالحيوانية.
+          </button>
+          <button class="decision-btn" id="d4-c2" onclick="makeDecision(4, 2, true)">
+            ج) تكون كبيرة ومركزية في الخلية النباتية، بينما تكون صغيرة ومتعددة في الخلية الحيوانية.
+          </button>
+        </div>
+        <div class="decision-outcome" id="d4-outcome"></div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(3)">➡ السابق: المشهد 2</button>
+        <button class="action-btn" onclick="goToScene(5)">التالي: الخريطة والتصنيف ⬅</button>
+      </div>
+    </section>
+
+    <!-- المشهد 4 -->
+    <section class="scene" id="scene-5">
+      <span class="scene-badge">المشهد 4 • الخريطة الذهنية والملخص</span>
+      <h2>تثبيت التصنيف وحل اللغز</h2>
+
+      <div class="audio-card">
+        <div class="audio-card-header">
+          <span class="audio-card-title">🎧 صوت سيف: ملخص الأدلة والتحفيز قبل التحدي</span>
+          <span class="audio-card-tag">المقطع الصوتي 2</span>
+        </div>
+        <audio controls preload="metadata">
+          <source src="media/audio2.mp3" type="audio/mpeg" />
+          متصفحك لا يدعم تشغيل الملف الصوتي.
+        </audio>
+      </div>
+
+      <div class="dialogue-card">
+        <span class="life-situation-tag">حوار الختام قبل التحدي: لماذا نحتاج خريطة تصنيف؟</span>
+        <p class="dialogue-line"><span class="speaker-farida">د. فريدة:</span> «الآن نربط كل ما رأيناه في خريطة واحدة: بعض الكائنات وحيدة الخلية مثل البكتيريا ومادتها الوراثية غير محاطة بغشاء نووي، وأخرى حقيقية النوى.»</p>
+        <p class="dialogue-line"><span class="speaker-saif">سيف:</span> «لنستمع للملخص ونراجع الخريطة الذهنية ثم نفتح الدليل الخامس.»</p>
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-card">
+          <h4>🧬 بدائية النوى</h4>
+          <p>المادة الوراثية حرة في السيتوبلازم غير محاطة بغشاء نووي، مثل البكتيريا.</p>
+        </div>
+        <div class="note-card">
+          <h4>🔬 حقيقية النوى</h4>
+          <p>المادة الوراثية محاطة بغشاء نووي منظم داخل الخلية.</p>
+        </div>
+      </div>
+
+      <div class="media-card" style="max-width: 640px; margin: 0 auto 20px;">
+        <h3>الجزء 8: خلاصة رحلتنا في عالم الخلايا</h3>
+        <video controls preload="metadata">
+          <source src="media/part8.mp4" type="video/mp4" />
+          متصفحك لا يدعم تشغيل الفيديو.
+        </video>
+        <p class="media-desc">مراجعة ختامية لأهم مفاهيم الدرس.</p>
+      </div>
+
+      <div class="image-showcase">
+        <h3>🗺️ الخريطة الذهنية الشاملة لأنواع الخلايا</h3>
+        <img src="media/mindmap.png" alt="الخريطة الذهنية لأنواع الخلايا حسب عدد الخلايا وتركيب النواة" onclick="openLightbox(this.src, this.alt)" />
+        <p class="image-caption">تصنيف الخلايا حسب عدد الخلايا وتركيب النواة • اضغط على الخريطة لتكبيرها.</p>
+      </div>
+
+      <div class="decision-box">
+        <div class="decision-header">
+          <strong>🎯 نقطة القرار 5: التصنيف النهائي للبكتيريا</strong>
+          <span class="decision-tag">يفتح الدليل 5 من 5</span>
+        </div>
+        <p class="decision-question">
+          كيف تُصنّف البكتيريا وفق الخريطة الذهنية للخلايا؟
+        </p>
+        <div class="decision-choices">
+          <button class="decision-btn" id="d5-c0" onclick="makeDecision(5, 0, false)">
+            أ) عديدة الخلايا حقيقية النوى.
+          </button>
+          <button class="decision-btn" id="d5-c1" onclick="makeDecision(5, 1, true)">
+            ب) وحيدة الخلية بدائية النوى.
+          </button>
+          <button class="decision-btn" id="d5-c2" onclick="makeDecision(5, 2, false)">
+            ج) وحيدة الخلية حقيقية النوى ولها جدار نباتي.
+          </button>
+        </div>
+        <div class="decision-outcome" id="d5-outcome"></div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(4)">➡ السابق: المشهد 3</button>
+        <button class="action-btn" onclick="goToScene(6)">التالي: تحدي المحقق (10 أسئلة) ⬅</button>
+      </div>
+    </section>
+
+    <!-- المشهد 5: الاختبار (10 أسئلة) -->
+    <section class="scene" id="scene-6">
+      <span class="scene-badge">المشهد 5 • التحدي النهائي</span>
+      <h2>🎯 اختبار المحقق: اختبر معلوماتك (10 أسئلة)</h2>
+      <div class="story-box">
+        اكتب اسمك (اختياري) ثم أجب عن الأسئلة العشرة؛ ستظهر لك التغذية الراجعة والتفسير العلمي لكل سؤال، وعند الإتمام ستحصل على <strong>شعار النجمة الذهبية</strong> وتنتقل إلى <strong>تقرير المهمة</strong>.
+      </div>
+
+      <div class="student-name-box">
+        <label for="studentNameInput">👤 اسم الطالب / الطالبة:</label>
+        <input type="text" id="studentNameInput" placeholder="اكتب اسمك ليظهر في تقرير المهمة..." oninput="handleStudentNameChange()" />
+      </div>
+
+      <div class="quiz-summary-bar">
+        <span id="scoreDisplay">النتيجة: 0 / 10</span>
+        <span id="answeredDisplay">تمت الإجابة على: 0 من 10 أسئلة</span>
+        <button class="action-btn secondary" type="button" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+      </div>
+
+      <div class="quiz-item" data-q="1">
+        <p>1. تُعدُّ الخلية هي:</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">أصغر عضو في جسم الإنسان</button>
+          <button onclick="checkAnswer(this, true, 1)">وحدة البناء والوظيفة الأساسية في الكائنات الحية</button>
+          <button onclick="checkAnswer(this, false, 2)">مادة غير حية توجد في النبات فقط</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: الخلية هي وحدة البناء والوظيفة الأساسية التي تتكوّن منها أجسام الكائنات الحية.</div>
+      </div>
+
+      <div class="quiz-item" data-q="2">
+        <p>2. ما العضية المسؤولة عن تنظيم دخول وخروج المواد من وإلى الخلية؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">البلاستيدات الخضراء</button>
+          <button onclick="checkAnswer(this, true, 1)">الغشاء البلازمي</button>
+          <button onclick="checkAnswer(this, false, 2)">الفجوة العصارية</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: الغشاء البلازمي يحيط بالخلية وينظم مرور المواد الغذائية والماء وخروج الفضلات.</div>
+      </div>
+
+      <div class="quiz-item" data-q="3">
+        <p>3. أيٌّ مما يلي يُعدّ مركز التحكم والقيادة الذي ينظم أنشطة الخلية ويحمل المادة الوراثية؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, true, 0)">النواة</button>
+          <button onclick="checkAnswer(this, false, 1)">السيتوبلازم</button>
+          <button onclick="checkAnswer(this, false, 2)">الغشاء البلازمي</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: النواة هي مركز التحكم والقيادة وتحتوي على المادة الوراثية المنظمة لأنشطة الخلية.</div>
+      </div>
+
+      <div class="quiz-item" data-q="4">
+        <p>4. ما السائل الهلامي الذي يملأ فراغ الخلية وتسبح فيه مكوناتها؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">النواة</button>
+          <button onclick="checkAnswer(this, true, 1)">السيتوبلازم</button>
+          <button onclick="checkAnswer(this, false, 2)">الجدار الخلوي</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: السيتوبلازم مادة هلامية تملأ الخلية وتدعم مكوناتها وتتم فيها عمليات حيوية.</div>
+      </div>
+
+      <div class="quiz-item" data-q="5">
+        <p>5. أيٌّ مما يلي يوجد في الخلية النباتية ولا يوجد في الخلية الحيوانية؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, true, 0)">الجدار الخلوي والبلاستيدات الخضراء</button>
+          <button onclick="checkAnswer(this, false, 1)">النواة والسيتوبلازم</button>
+          <button onclick="checkAnswer(this, false, 2)">الغشاء البلازمي</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: الجدار الخلوي والبلاستيدات الخضراء من الخصائص المميزة للخلية النباتية.</div>
+      </div>
+
+      <div class="quiz-item" data-q="6">
+        <p>6. ما وظيفة البلاستيدات الخضراء في الخلية النباتية؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">تنظيم مرور الماء فقط</button>
+          <button onclick="checkAnswer(this, true, 1)">القيام بعملية البناء الضوئي وتكوين غذاء النبات</button>
+          <button onclick="checkAnswer(this, false, 2)">حماية الخلية من الجفاف فقط</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: البلاستيدات الخضراء مسؤولة عن عملية البناء الضوئي وتكوين غذاء النبات.</div>
+      </div>
+
+      <div class="quiz-item" data-q="7">
+        <p>7. تتميز الخلية النباتية بوجود:</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">فجوات صغيرة ومتعددة فقط</button>
+          <button onclick="checkAnswer(this, true, 1)">فجوة عصارية كبيرة ومركزية</button>
+          <button onclick="checkAnswer(this, false, 2)">غياب كامل لأي فجوات</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: تتميز الخلية النباتية بفجوة عصارية كبيرة ومركزية مقارنة بالخلية الحيوانية.</div>
+      </div>
+
+      <div class="quiz-item" data-q="8">
+        <p>8. حسب الخريطة الذهنية، تُعد البكتيريا من الكائنات:</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">عديدة الخلايا حقيقية النوى</button>
+          <button onclick="checkAnswer(this, true, 1)">وحيدة الخلية بدائية النوى</button>
+          <button onclick="checkAnswer(this, false, 2)">عديدة الخلايا بدائية النوى</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: البكتيريا وحيدة الخلية ومادتها الوراثية غير محاطة بغشاء نووي لذا فهي بدائية النوى.</div>
+      </div>
+
+      <div class="quiz-item" data-q="9">
+        <p>9. أيٌّ من الكائنات التالية يُعد من الكائنات وحيدة الخلية؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">الإنسان</button>
+          <button onclick="checkAnswer(this, false, 1)">أشجار الفاكهة</button>
+          <button onclick="checkAnswer(this, true, 2)">الأميبا والخميرة</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: الأميبا والخميرة كائنات وحيدة الخلية، بينما الإنسان والأشجار عديدة الخلايا.</div>
+      </div>
+
+      <div class="quiz-item" data-q="10">
+        <p>10. ما الفرق الأساسي بين الخلايا بدائية النوى والخلايا حقيقية النوى؟</p>
+        <div class="quiz-options">
+          <button onclick="checkAnswer(this, false, 0)">بدائية النوى أكبر حجماً دائماً</button>
+          <button onclick="checkAnswer(this, true, 1)">حقيقية النوى تُحاط مادتها الوراثية بغشاء نووي، بينما بدائية النوى لا تُحاط</button>
+          <button onclick="checkAnswer(this, false, 2)">حقيقية النوى لا تحتوي على مادة وراثية</button>
+        </div>
+        <div class="feedback"></div>
+        <div class="rationale">التفسير العلمي: الفارق الأساسي هو وجود غشاء نووي يحيط بالمادة الوراثية في حقيقية النوى وغيابه في بدائية النوى.</div>
+      </div>
+
+      <div class="post-quiz-star-banner" id="postQuizStarBanner">
+        <div class="star-badge-group">
+          <div class="golden-star-icon" id="quizStarIcon">⭐</div>
+          <div>
+            <h4 style="margin: 0 0 4px; color: #92400e;" id="quizStarTitle">شعار النجمة الذهبية</h4>
+            <p style="margin: 0; font-size: 0.92rem; color: #78350f;" id="quizStarDesc"></p>
+          </div>
+        </div>
+        <button class="action-btn" type="button" onclick="goToScene(7)">الانتقال إلى تقرير المهمة ⬅</button>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(5)">➡ السابق: المشهد 4</button>
+        <button class="action-btn" onclick="goToScene(7)">عرض تقرير المهمة ⬅</button>
+      </div>
+    </section>
+
+    <!-- 7: تقرير المهمة -->
+    <section class="scene" id="scene-7">
+      <div class="report-header-card">
+        <div class="report-meta">الخلية والحياة • ملخص التحقيق • <span id="reportStudentName">الطالب / الطالبة: غير محدد</span></div>
+        <h2>تقرير المهمة</h2>
+        <p class="section-subtitle" style="margin-bottom: 0;">
+          راجع الأدلة التي جمعتها في القصة، والنهاية القصصية، ودرجة الاختبار، وحالة إتمام المهمة.
+        </p>
+      </div>
+
+      <div class="report-result-card">
+        <div class="result-top-row">
+          <h3 style="margin: 0; color: var(--primary-dark);">نتيجة مهمتك</h3>
+          <span class="status-chip incomplete" id="missionStatusChip">المهمة غير مكتملة</span>
+        </div>
+
+        <div class="ending-narrative-box" id="storyEndingBox">
+          <strong>سيف:</strong> «ما زال التحقيق مفتوحاً؛ أكمل نقاط القرار الخمس وأجب عن التحدي النهائي لنكتب خاتمة ملف العينة!»
+        </div>
+
+        <div class="report-star-box">
+          <div class="golden-star-icon locked" id="reportStarIcon">⭐</div>
+          <div>
+            <div style="font-weight: 700; color: #92400e; margin-bottom: 3px;" id="reportStarHeading">
+              نجمة التميز الذهبية: بانتظار إتمام الاختبار
+            </div>
+            <div style="font-size: 0.9rem; color: #78350f;" id="reportStarCaption">
+              اجمع الأدلة الخمسة وأجب عن جميع الأسئلة العشرة وحقق 70% فأكثر للحصول على النجمة الذهبية.
+            </div>
+          </div>
+        </div>
+
+        <div class="clues-notebook">
+          <h4>📒 دفتر الأدلة المفتوحة في القصة</h4>
+          <ul class="clues-list" id="cluesNotebookList">
+            <li>لم يتم فتح أي دليل بعد؛ ابدأ بقرارات القصة في المشاهد 1 إلى 4.</li>
+          </ul>
+        </div>
+
+        <div style="font-size: 1.05rem; font-weight: 700;" id="reportScoreText">
+          الأدلة المجموعة: 0 من 5 • درجة الاختبار: 0 من 10 (0%) • الأسئلة المجابة: 0 من 10
+        </div>
+
+        <div class="progress-track">
+          <div class="progress-fill" id="reportProgressBar"></div>
+        </div>
+
+        <div class="requirement-banner" id="missionRequirementText">
+          أكمل قرارات القصة وأجب عن جميع الأسئلة العشرة واجتز الاختبار بنسبة 70% فأكثر.
+        </div>
+
+        <div class="stations-grid" id="stationsGrid">
+          <div class="station-card">
+            <div class="station-title">الأهداف ونواتج التعلم</div>
+            <div class="station-state" id="st-0">لم يكتمل</div>
+          </div>
+          <div class="station-card">
+            <div class="station-title">المشهد 1: لغز العينة (القرار 1)</div>
+            <div class="station-state" id="st-2">لم يكتمل</div>
+          </div>
+          <div class="station-card">
+            <div class="station-title">المشهد 2: الغلاف والنواة (القرار 2)</div>
+            <div class="station-state" id="st-3">لم يكتمل</div>
+          </div>
+          <div class="station-card">
+            <div class="station-title">المشهد 3: المقارنة (القرار 3 و4)</div>
+            <div class="station-state" id="st-4">لم يكتمل</div>
+          </div>
+          <div class="station-card">
+            <div class="station-title">المشهد 4: التصنيف (القرار 5)</div>
+            <div class="station-state" id="st-5">لم يكتمل</div>
+          </div>
+          <div class="station-card">
+            <div class="station-title">المشهد 5: اختبار المحقق (10 أسئلة)</div>
+            <div class="station-state" id="st-6">لم يكتمل</div>
+          </div>
+        </div>
+
+        <div class="peer-reflection-box">
+          <h4>🤝 بطاقة تأمل وتجريب الأقران (بعد تجربة زميلك)</h4>
+          <div style="font-size: 0.88rem; color: var(--muted);">
+            دوّن ملاحظات زميلك أثناء التجريب وأهم التعديلات التي نفذتها لتحسين القصة:
+          </div>
+          <textarea id="peerNotesInput" placeholder="مثال: أعجبني مدخل التحقيق والحوارات والمواقف اليومية، وتم تعديل..." oninput="saveStateToStorage()"></textarea>
+        </div>
+
+        <div class="ai-disclosure-box">
+          <strong>تنويه الأمانة والذكاء الاصطناعي:</strong> تم إنتاج الوسائط التعليمية (الصور التوضيحية والأصوات والمقاطع البصرية) بأدوات الذكاء الاصطناعي لخدمة السرد التعليمي لدرس «الخلية والحياة» للصف الأول الإعدادي مع مراجعة المحتوى العلمي من المقرر الدراسي.
+        </div>
+
+        <div class="report-actions">
+          <button class="outline-btn" type="button" onclick="goToScene(6)">العودة للاختبار</button>
+          <button class="outline-btn" type="button" onclick="resetFullJourney()">إعادة بدء القصة</button>
+        </div>
+      </div>
+
+      <div class="scene-footer">
+        <button class="action-btn secondary" onclick="goToScene(6)">➡ السابق: الاختبار</button>
+        <button class="action-btn" onclick="goToScene(0)">🔄 العودة لبداية القصة</button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- نافذة تكبير الصور -->
+  <div class="lightbox-modal" id="lightboxModal" onclick="closeLightbox(event)">
+    <div class="lightbox-content" onclick="event.stopPropagation()">
+      <button class="lightbox-close" type="button" onclick="closeLightbox()">إغلاق ✕</button>
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption" id="lightboxCaption"></div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "cell_story_progress_v2";
+    const totalScenes = 8;
+    const totalQuestions = 10;
+    const totalClues = 5;
+
+    let currentScene = 0;
+    let score = 0;
+    let answeredCount = 0;
+    const visitedScenes = new Set([0]);
+    const collectedClues = new Set();
+    const quizAnswers = {};
+    const decisionSelections = {};
+
+    const clueTexts = {
+      1: "الدليل 1: الكائنات عديدة الخلايا تتجمع خلاياها وتتخصص لأداء وظائف حيوية متكاملة.",
+      2: "الدليل 2: الغشاء البلازمي ينظم دخول وخروج المواد، والنواة تقود الأنشطة وتحمل المادة الوراثية.",
+      3: "الدليل 3: الجدار الخلوي والبلاستيدات الخضراء يميزان الخلية النباتية ويدعمان وظائفها.",
+      4: "الدليل 4: الفجوة العصارية كبيرة ومركزية في الخلية النباتية، وصغيرة ومتعددة في الخلية الحيوانية.",
+      5: "الدليل 5: البكتيريا كائن وحيد الخلية بدائي النوى لأن مادتها الوراثية غير محاطة بغشاء نووي."
+    };
+
+    const decisionFeedback = {
+      1: {
+        retry: "سيف: «تأمل النسيج جيداً؛ تجمّع الخلايا وتخصصها يميز الكائنات عديدة الخلايا. جرّب اختيار فرضية أخرى!»",
+        success: "سيف: «أحسنت! تم تسجيل الدليل (1/5): العينة تظهر خصائص الكائنات عديدة الخلايا المتكاملة.»"
+      },
+      2: {
+        retry: "سيف: «راجع دور الغشاء البلازمي كمنظم لمرور المواد ودور النواة كمركز للتحكم والمادة الوراثية ثم أعد الاختيار.»",
+        success: "سيف: «ممتاز! تم تسجيل الدليل (2/5): الغشاء البلازمي ينظم المرور والنواة تقود الأنشطة.»"
+      },
+      3: {
+        retry: "سيف: «النواة والسيتوبلازم موجودان في النباتية والحيوانية؛ ابحث عما ينفرد به النبات لإنتاج غذائه ودعامته.»",
+        success: "سيف: «دقيق جداً! تم تسجيل الدليل (3/5): الجدار الخلوي والبلاستيدات الخضراء دليل على الخلية النباتية.»"
+      },
+      4: {
+        retry: "سيف: «قارن حجم الفجوة العصارية في النباتية بالحيوانية من بطاقة المقارنة وأعد المحاولة.»",
+        success: "سيف: «رائع! تم تسجيل الدليل (4/5): الفجوة العصارية كبيرة ومركزية في النباتية وصغيرة ومتعددة في الحيوانية.»"
+      },
+      5: {
+        retry: "سيف: «ارجع للخريطة الذهنية؛ البكتيريا خلية واحدة ولا تُحاط مادتها الوراثية بغشاء نووي.»",
+        success: "سيف: «اكتملت الأدلة (5/5)! البكتيريا وحيدة الخلية بدائية النوى؛ هيا إلى التحدي النهائي!»"
+      }
+    };
+
+    const organelleData = {
+      membrane: {
+        title: "الغشاء البلازمي (حارس البوابة)",
+        desc: "غشاء رقيق يحيط بالخلية من الخارج وينظم دخول المواد الغذائية والماء إلى الخلية وخروج الفضلات منها.",
+        extra: "<strong>دليل الملاحظة:</strong> يحفظ اتزان البيئة الداخلية للخلية ويتحكم في مرور المواد.",
+        video: "media/part3.mp4"
+      },
+      nucleus: {
+        title: "النواة (مركز التحكم والقيادة)",
+        desc: "تنظم جميع الأنشطة الحيوية داخل الخلية وتحتوي على المادة الوراثية المسؤولة عن الصفات وانقسام الخلية.",
+        extra: "<strong>دليل الملاحظة:</strong> هي مركز القيادة داخل الخلية وتحتوي على المادة الوراثية.",
+        video: "media/part4.mp4"
+      },
+      cytoplasm: {
+        title: "السيتوبلازم (السائل الهلامي)",
+        desc: "سائل هلامي يملأ فراغ الخلية وتسبح فيه العضيات المختلفة وتحدث فيه معظم العمليات الحيوية.",
+        extra: "<strong>دليل الملاحظة:</strong> يوفّر الوسط الذي تسبح فيه العضيات وتتم فيه العمليات الحيوية.",
+        video: "media/part5.mp4"
+      }
+    };
+
+    function saveStateToStorage() {
+      try {
+        const payload = {
+          currentScene,
+          score,
+          answeredCount,
+          visitedScenes: Array.from(visitedScenes),
+          collectedClues: Array.from(collectedClues),
+          quizAnswers,
+          decisionSelections,
+          studentName: document.getElementById("studentNameInput").value,
+          peerNotes: document.getElementById("peerNotesInput").value
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+      } catch (e) {}
+    }
+
+    function applySavedQuizUI() {
+      score = 0;
+      answeredCount = 0;
+
+      document.querySelectorAll(".quiz-item").forEach(item => {
+        const qNum = Number(item.getAttribute("data-q"));
+        const saved = quizAnswers[qNum];
+        const btns = item.querySelectorAll(".quiz-options button");
+        const feedback = item.querySelector(".feedback");
+        const rationale = item.querySelector(".rationale");
+
+        btns.forEach(b => {
+          b.disabled = false;
+          b.classList.remove("correct", "wrong");
+        });
+        feedback.textContent = "";
+        if (rationale) rationale.style.display = "none";
+
+        if (saved) {
+          answeredCount += 1;
+          if (saved.isCorrect) score += 1;
+          btns.forEach(b => (b.disabled = true));
+          const chosenBtn = btns[saved.choiceIndex];
+          if (chosenBtn) {
+            if (saved.isCorrect) {
+              chosenBtn.classList.add("correct");
+              feedback.textContent = "✅ أحسنت! إجابة صحيحة.";
+              feedback.style.color = "#16a34a";
+            } else {
+              chosenBtn.classList.add("wrong");
+              feedback.textContent = "❌ إجابة غير صحيحة، راجع التفسير العلمي بالأسفل.";
+              feedback.style.color = "#dc2626";
+            }
+          }
+          if (rationale) rationale.style.display = "block";
+        }
+      });
+    }
+
+    function applySavedDecisionsUI() {
+      collectedClues.clear();
+      [1, 2, 3, 4, 5].forEach(dId => {
+        const buttons = document.querySelectorAll(`[id^="d${dId}-c"]`);
+        const outcomeEl = document.getElementById(`d${dId}-outcome`);
+        buttons.forEach(b => b.classList.remove("selected-correct", "selected-wrong"));
+        if (outcomeEl) {
+          outcomeEl.textContent = "";
+          outcomeEl.className = "decision-outcome";
+        }
+
+        const saved = decisionSelections[dId];
+        if (saved) {
+          const btn = document.getElementById(`d${dId}-c${saved.choiceIndex}`);
+          if (saved.isCorrect) {
+            if (btn) btn.classList.add("selected-correct");
+            collectedClues.add(dId);
+            if (outcomeEl) {
+              outcomeEl.textContent = decisionFeedback[dId].success;
+              outcomeEl.className = "decision-outcome show-success";
+            }
+          } else {
+            if (btn) btn.classList.add("selected-wrong");
+            if (outcomeEl) {
+              outcomeEl.textContent = decisionFeedback[dId].retry;
+              outcomeEl.className = "decision-outcome show-retry";
+            }
+          }
+        }
+      });
+    }
+
+    function loadStateFromStorage() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+
+        if (typeof data.studentName === "string") {
+          document.getElementById("studentNameInput").value = data.studentName;
+        }
+        if (typeof data.peerNotes === "string") {
+          document.getElementById("peerNotesInput").value = data.peerNotes;
+        }
+        if (Array.isArray(data.visitedScenes)) {
+          visitedScenes.clear();
+          data.visitedScenes.forEach(s => visitedScenes.add(Number(s)));
+        }
+        if (data.decisionSelections && typeof data.decisionSelections === "object") {
+          Object.assign(decisionSelections, data.decisionSelections);
+        }
+        if (data.quizAnswers && typeof data.quizAnswers === "object") {
+          Object.assign(quizAnswers, data.quizAnswers);
+        }
+        if (typeof data.currentScene === "number" && data.currentScene >= 0 && data.currentScene < totalScenes) {
+          currentScene = data.currentScene;
+        }
+
+        applySavedDecisionsUI();
+        applySavedQuizUI();
+      } catch (e) {}
+    }
+
+    function pauseAllMedia() {
+      document.querySelectorAll("video, audio").forEach(el => el.pause());
+    }
+
+    function updateJourneyProgress(index) {
+      const percent = Math.round(((index + 1) / totalScenes) * 100);
+      document.getElementById("journeyProgressBar").style.width = `${percent}%`;
+      document.getElementById("stepIndicator").textContent = `الخطوة ${index + 1} من ${totalScenes} • ${percent}%`;
+      document.getElementById("cluesHud").textContent = `🔎 الأدلة: ${collectedClues.size} / ${totalClues}`;
+    }
+
+    function goToScene(index) {
+      pauseAllMedia();
+      currentScene = index;
+      visitedScenes.add(index);
+
+      document.querySelectorAll(".scene").forEach((scene, i) => {
+        scene.classList.toggle("active", i === index);
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn, i) => {
+        btn.classList.toggle("active", i === index);
+      });
+
+      updateJourneyProgress(index);
+      updateMissionReport();
+      saveStateToStorage();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function makeDecision(decisionId, choiceIndex, isCorrect) {
+      decisionSelections[decisionId] = { choiceIndex, isCorrect };
+      applySavedDecisionsUI();
+      document.getElementById("cluesHud").textContent = `🔎 الأدلة: ${collectedClues.size} / ${totalClues}`;
+      updateMissionReport();
+      saveStateToStorage();
+    }
+
+    function showOrganelle(key, btn) {
+      document.querySelectorAll(".org-btn").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+
+      const data = organelleData[key];
+      document.getElementById("orgTitle").textContent = data.title;
+      document.getElementById("orgDesc").textContent = data.desc;
+      document.getElementById("orgExtra").innerHTML = data.extra;
+
+      const video = document.getElementById("orgVideo");
+      const source = document.getElementById("orgVideoSrc");
+      video.pause();
+      source.src = data.video;
+      video.load();
+    }
+
+    function toggleAppliedNote() {
+      document.getElementById("appliedNote").classList.toggle("open");
+    }
+
+    function openLightbox(src, alt) {
+      document.getElementById("lightboxImg").src = src;
+      document.getElementById("lightboxImg").alt = alt;
+      document.getElementById("lightboxCaption").textContent = alt;
+      document.getElementById("lightboxModal").classList.add("open");
+    }
+
+    function closeLightbox() {
+      document.getElementById("lightboxModal").classList.remove("open");
+    }
+
+    function handleStudentNameChange() {
+      updateMissionReport();
+      saveStateToStorage();
+    }
+
+    function updateQuizSummary() {
+      document.getElementById("scoreDisplay").textContent = `النتيجة: ${score} / ${totalQuestions}`;
+      document.getElementById("answeredDisplay").textContent = `تمت الإجابة على: ${answeredCount} من ${totalQuestions} أسئلة`;
+      updateStarBanner();
+      updateMissionReport();
+    }
+
+    function updateStarBanner() {
+      const banner = document.getElementById("postQuizStarBanner");
+      const starIcon = document.getElementById("quizStarIcon");
+      const starTitle = document.getElementById("quizStarTitle");
+      const starDesc = document.getElementById("quizStarDesc");
+
+      if (answeredCount < totalQuestions) {
+        banner.classList.remove("visible");
+        return;
+      }
+
+      const percentage = Math.round((score / totalQuestions) * 100);
+      banner.classList.add("visible");
+
+      if (percentage >= 70) {
+        starIcon.classList.remove("locked");
+        starTitle.textContent = `🌟 مبروك! حصلت على النجمة الذهبية (${percentage}%)`;
+        starDesc.textContent = "أتممت التحقيق والتحدي بنجاح! انتقل إلى تقرير المهمة لمراجعة أدلتك ونتيجتك.";
+      } else {
+        starIcon.classList.add("locked");
+        starTitle.textContent = `⭐ نجمة التميز بانتظارك (${percentage}%)`;
+        starDesc.textContent = "أنهيت الأسئلة العشرة؛ يمكنك مراجعة التفسير العلمي وإعادة الاختبار للوصول إلى 70% فأكثر.";
+      }
+    }
+
+    function checkAnswer(btn, isCorrect, choiceIndex) {
+      const item = btn.closest(".quiz-item");
+      const qNum = Number(item.getAttribute("data-q"));
+      quizAnswers[qNum] = { choiceIndex, isCorrect };
+
+      applySavedQuizUI();
+      updateQuizSummary();
+      saveStateToStorage();
+    }
+
+    function resetQuiz() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      applySavedQuizUI();
+      updateQuizSummary();
+      saveStateToStorage();
+    }
+
+    function resetFullJourney() {
+      Object.keys(quizAnswers).forEach(k => delete quizAnswers[k]);
+      Object.keys(decisionSelections).forEach(k => delete decisionSelections[k]);
+      collectedClues.clear();
+      visitedScenes.clear();
+      visitedScenes.add(0);
+
+      document.getElementById("studentNameInput").value = "";
+      document.getElementById("peerNotesInput").value = "";
+      document.getElementById("appliedNote").classList.remove("open");
+
+      applySavedDecisionsUI();
+      applySavedQuizUI();
+      updateQuizSummary();
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      goToScene(0);
+    }
+
+    function renderCluesNotebook() {
+      const listEl = document.getElementById("cluesNotebookList");
+      const sortedClues = Array.from(collectedClues).sort((a, b) => a - b);
+      if (sortedClues.length === 0) {
+        listEl.innerHTML = "<li>لم يتم فتح أي دليل بعد؛ ابدأ بقرارات القصة في المشاهد 1 إلى 4.</li>";
+        return;
+      }
+      listEl.innerHTML = sortedClues.map(id => `<li>${clueTexts[id]}</li>`).join("");
+    }
+
+    function updateMissionReport() {
+      const studentName = document.getElementById("studentNameInput").value.trim();
+      const displayName = studentName || "مساعد المحقق";
+      document.getElementById("reportStudentName").textContent =
+        studentName ? `الطالب / الطالبة: ${studentName}` : "الطالب / الطالبة: غير محدد";
+
+      const percentage = Math.round((score / totalQuestions) * 100);
+      const quizDone = answeredCount === totalQuestions;
+      const allCluesDone = collectedClues.size === totalClues;
+      const passed = percentage >= 70 && quizDone && allCluesDone;
+
+      renderCluesNotebook();
+
+      const endingBox = document.getElementById("storyEndingBox");
+      if (passed) {
+        endingBox.innerHTML = `<span class="speaker-saif">سيف:</span> «أحسنت يا ${displayName}!» <span class="speaker-salma">سلمى:</span> «والآن فهمت سر الخميرة ونبتة البلكونة!» <span class="speaker-farida">د. فريدة:</span> «أغلقتما ملف اللغز بدقة علمية كاملة!»`;
+      } else if (quizDone || collectedClues.size > 0) {
+        endingBox.innerHTML = `<span class="speaker-saif">سيف:</span> «نحن قريبون يا ${displayName}! راجع دفتر الأدلة المفتوحة وأكمل أي قرار أو سؤال متبقٍ للوصول إلى 5/5 أدلة و70% فأكثر.»`;
+      } else {
+        endingBox.innerHTML = `<span class="speaker-saif">سيف:</span> «ما زال التحقيق مفتوحاً؛ أكمل نقاط القرار الخمس وأجب عن التحدي النهائي لنكتب خاتمة ملف العينة!»`;
+      }
+
+      document.getElementById("reportScoreText").textContent =
+        `الأدلة المجموعة: ${collectedClues.size} من ${totalClues} • درجة الاختبار: ${score} من ${totalQuestions} (${percentage}%) • الأسئلة المجابة: ${answeredCount} من ${totalQuestions}`;
+
+      document.getElementById("reportProgressBar").style.width = `${percentage}%`;
+
+      const chip = document.getElementById("missionStatusChip");
+      const reqBanner = document.getElementById("missionRequirementText");
+      const reportStarIcon = document.getElementById("reportStarIcon");
+      const reportStarHeading = document.getElementById("reportStarHeading");
+      const reportStarCaption = document.getElementById("reportStarCaption");
+
+      if (passed) {
+        chip.textContent = "المهمة مكتملة";
+        chip.className = "status-chip complete";
+        reqBanner.textContent = "ممتاز! جمعت الأدلة الخمسة وحققت 70% فأكثر في الاختبار وأتممت مهمة الخلية والحياة.";
+        reportStarIcon.classList.remove("locked");
+        reportStarHeading.textContent = "⭐ وسام النجمة الذهبية: مكتمل ومُفعّل";
+        reportStarCaption.textContent = `أحسنت! جمعت ${collectedClues.size}/5 أدلة وحققت ${score}/${totalQuestions} (${percentage}%).`;
+      } else {
+        chip.textContent = "المهمة غير مكتملة";
+        chip.className = "status-chip incomplete";
+        reqBanner.textContent = "اجمع الأدلة الخمسة من قرارات القصة وأجب عن جميع الأسئلة العشرة وحقق 70% فأكثر.";
+        reportStarIcon.classList.add("locked");
+        if (quizDone) {
+          reportStarHeading.textContent = `⭐ وسام النجمة الذهبية: بحاجة لإكمال المتطلبات (${percentage}%)`;
+          reportStarCaption.textContent = "تأكد من جمع كل الأدلة (5/5) وتحقيق 70% فأكثر في الاختبار لتفعيل النجمة الذهبية.";
+        } else {
+          reportStarHeading.textContent = "⭐ وسام النجمة الذهبية: بانتظار إتمام التحدي";
+          reportStarCaption.textContent = "أكمل قرارات القصة والأسئلة العشرة وحقق 70% فأكثر للحصول على النجمة الذهبية.";
+        }
+      }
+
+      const st0 = document.getElementById("st-0");
+      if (st0) {
+        st0.textContent = visitedScenes.has(0) ? "مكتمل" : "لم يكتمل";
+        st0.className = visitedScenes.has(0) ? "station-state done" : "station-state";
+      }
+
+      const st2 = document.getElementById("st-2");
+      if (st2) {
+        const done = collectedClues.has(1);
+        st2.textContent = done ? "الدليل 1 مكتمل" : "بانتظار القرار 1";
+        st2.className = done ? "station-state done" : "station-state";
+      }
+
+      const st3 = document.getElementById("st-3");
+      if (st3) {
+        const done = collectedClues.has(2);
+        st3.textContent = done ? "الدليل 2 مكتمل" : "بانتظار القرار 2";
+        st3.className = done ? "station-state done" : "station-state";
+      }
+
+      const st4 = document.getElementById("st-4");
+      if (st4) {
+        const c3 = collectedClues.has(3) ? 1 : 0;
+        const c4 = collectedClues.has(4) ? 1 : 0;
+        const sum = c3 + c4;
+        st4.textContent = sum === 2 ? "الأدلة 3 و4 مكتملة" : `مكتمل (${sum}/2 قرار)`;
+        st4.className = sum === 2 ? "station-state done" : "station-state";
+      }
+
+      const st5 = document.getElementById("st-5");
+      if (st5) {
+        const done = collectedClues.has(5);
+        st5.textContent = done ? "الدليل 5 مكتمل" : "بانتظار القرار 5";
+        st5.className = done ? "station-state done" : "station-state";
+      }
+
+      const quizStateEl = document.getElementById("st-6");
+      if (quizStateEl) {
+        if (quizDone) {
+          quizStateEl.textContent = `مكتمل (${score}/${totalQuestions})`;
+          quizStateEl.className = "station-state done";
+        } else if (answeredCount > 0) {
+          quizStateEl.textContent = `قيد الإنجاز (${answeredCount}/${totalQuestions})`;
+          quizStateEl.className = "station-state";
+        } else {
+          quizStateEl.textContent = "لم يكتمل";
+          quizStateEl.className = "station-state";
+        }
+      }
+    }
+
+    loadStateFromStorage();
+    goToScene(currentScene);
+    updateQuizSummary();
+  </script>
+
+</body>
+</html>
